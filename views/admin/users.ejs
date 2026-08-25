@@ -1,0 +1,47 @@
+<%- include('./adminHeader') %>
+
+<div class="admin-page-header">
+  <h1>👥 All Users</h1>
+  <span class="count-badge"><%= users.length %> total</span>
+</div>
+
+<% if (users.length === 0) { %>
+  <p class="empty-msg">No users registered yet.</p>
+<% } else { %>
+<div class="table-wrapper">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Orders</th>
+        <th>Cart Items</th>
+        <th>Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach((u, i) => { %>
+      <tr>
+        <td><%= i + 1 %></td>
+        <td><strong><%= u.name %></strong></td>
+        <td><%= u.email %></td>
+        <td><%= u.phone || '-' %></td>
+        <td><%= u.orders.length %></td>
+        <td><%= u.cart.length %></td>
+        <td><%= new Date(u.createdAt).toLocaleDateString('en-IN') %></td>
+        <td>
+          <form action="/admin/users/<%= u._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Delete user <%= u.name %>? This cannot be undone.')">
+            <button type="submit" class="btn-delete">🗑️ Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<%- include('./adminFooter') %>

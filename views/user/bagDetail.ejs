@@ -1,0 +1,49 @@
+<%- include('../partials/header') %>
+
+<div class="detail-container">
+  <div class="detail-image">
+ <img src="/images/<%= bag.image %>" ... onerror="this.src='/images/default-bag.jpg'"/>
+    <!-- <img src="/images/<%= bag.image %>" alt="<%= bag.name %>" onerror="this.src='/images/default-bag.jpg'"/> -->
+  </div>
+  <div class="detail-info">
+    <span class="badge"><%= bag.category %></span>
+    <h1><%= bag.name %></h1>
+    <% if (bag.brand) { %><p class="brand-tag">Brand: <strong><%= bag.brand %></strong></p><% } %>
+    <p class="detail-price">₹<%= bag.price.toLocaleString('en-IN') %></p>
+    <p class="detail-desc"><%= bag.description %></p>
+    <p class="stock-info <%= bag.stock < 5 ? 'low' : '' %>">
+      <% if (bag.stock > 0) { %>✅ In Stock (<%= bag.stock %> left)<% } else { %>❌ Out of Stock<% } %>
+    </p>
+
+    <% if (currentUser && bag.stock > 0) { %>
+    <form action="/cart/add/<%= bag._id %>" method="POST">
+      <button class="btn-primary" style="margin-top:16px">Add to Cart 🛒</button>
+    </form>
+    <% } else if (!currentUser) { %>
+    <a href="/login" class="btn-primary" style="margin-top:16px;display:inline-block">Login to Purchase</a>
+    <% } %>
+
+    <a href="/bag" class="btn-outline" style="margin-top:12px;display:inline-block">← Back to Shop</a>
+  </div>
+</div>
+
+<% if (related.length > 0) { %>
+<section class="related">
+  <h2 class="section-title">Related Products</h2>
+  <div class="bag-grid">
+    <% related.forEach(r => { %>
+    <div class="bag-card">
+      <a href="/bag/<%= r._id %>">
+        <img src="/images/<%= r.image %>" alt="<%= r.name %>" onerror="this.src='/images/default-bag.jpg'"/>
+        <div class="bag-info">
+          <h3><%= r.name %></h3>
+          <p class="price">₹<%= r.price.toLocaleString('en-IN') %></p>
+        </div>
+      </a>
+    </div>
+    <% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/footer') %>

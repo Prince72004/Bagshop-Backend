@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Your Perfect Bag</h1>
+    <p>Premium bags for every occasion — from daily essentials to luxury picks.</p>
+    <a href="/bag" class="btn-primary">Shop Now</a>
+  </div>
+</section>
+
+<section class="featured">
+  <h2 class="section-title">Featured Bags</h2>
+  <% if (bags.length === 0) { %>
+    <p class="empty-msg">No products yet. <% if (isAdmin) { %><a href="/admin/bags/add">Add some!</a><% } %></p>
+  <% } else { %>
+  <div class="bag-grid">
+    <% bags.forEach(bag => { %>
+    <div class="bag-card">
+      <a href="/bag/<%= bag._id %>">
+        <!-- <img src="/images/<%= bag.image %>" alt="<%= bag.name %>" onerror="this.src='/images/default-bag.jpg'"/>--->
+         <img src="/images/<%= bag.image %>" ... onerror="this.src='/images/default-bag.jpg'"/> 
+        <div class="bag-info">
+          <span class="badge"><%= bag.category %></span>
+          <h3><%= bag.name %></h3>
+          <p class="price">₹<%= bag.price.toLocaleString('en-IN') %></p>
+        </div>
+      </a>
+      <% if (currentUser) { %>
+      <form action="/cart/add/<%= bag._id %>" method="POST">
+        <button class="btn-cart">Add to Cart 🛒</button>
+      </form>
+      <% } else { %>
+      <a href="/login" class="btn-cart">Login to Buy</a>
+      <% } %>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+  <div class="view-all">
+    <a href="/bag" class="btn-outline">View All Bags →</a>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

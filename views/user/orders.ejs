@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <h2>📦 My Orders</h2>
+
+  <% if (orders.length === 0) { %>
+    <div class="empty-cart">
+      <p>You haven't placed any orders yet.</p>
+      <a href="/bag" class="btn-primary">Start Shopping</a>
+    </div>
+  <% } else { %>
+    <% orders.slice().reverse().forEach((order, i) => { %>
+    <div class="order-card">
+      <div class="order-header">
+        <span>Order #<%= orders.length - i %></span>
+        <span class="order-date"><%= new Date(order.orderedAt).toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' }) %></span>
+        <span class="status-badge status-<%= order.status.toLowerCase() %>"><%= order.status %></span>
+      </div>
+      <div class="order-items">
+        <% order.items.forEach(item => { %>
+        <div class="order-item-row">
+          <span><%= item.bag ? item.bag.name : 'Product Unavailable' %></span>
+          <span>Qty: <%= item.quantity %></span>
+          <span>₹<%= (item.price * item.quantity).toLocaleString('en-IN') %></span>
+        </div>
+        <% }) %>
+      </div>
+      <div class="order-footer">
+        <strong>Total: ₹<%= order.totalAmount.toLocaleString('en-IN') %></strong>
+      </div>
+    </div>
+    <% }) %>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

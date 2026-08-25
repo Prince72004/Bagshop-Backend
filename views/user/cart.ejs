@@ -1,0 +1,57 @@
+<%- include('../partials/header') %>
+
+<div class="page-container">
+  <h2>🛒 My Cart</h2>
+
+  <% if (cartItems.length === 0) { %>
+    <div class="empty-cart">
+      <div class="empty-cart-icon">🛒</div>
+      <h3>Your cart is empty!</h3>
+      <p>Koi item cart mein nahi hai. Shopping karo!</p>
+      <a href="/bag" class="btn-primary">Continue Shopping</a>
+    </div>
+  <% } else { %>
+  <div class="cart-layout">
+    <div class="cart-items">
+      <% cartItems.forEach(item => { %>
+      <div class="cart-item">
+        <img src="/images/<%= item.bag.image %>" alt="<%= item.bag.name %>" onerror="this.src='/images/default-bag.jpg'"/>
+        <div class="cart-item-info">
+          <h3><%= item.bag.name %></h3>
+          <p class="badge"><%= item.bag.category %></p>
+          <p>Price: ₹<%= item.bag.price.toLocaleString('en-IN') %></p>
+          <p>Quantity: <%= item.quantity %></p>
+          <p><strong>Subtotal: ₹<%= (item.bag.price * item.quantity).toLocaleString('en-IN') %></strong></p>
+        </div>
+        <form action="/cart/remove/<%= item.bag._id %>?_method=DELETE" method="POST" style="display:none" id="remove-<%= item.bag._id %>"></form>
+        <form action="/cart/remove/<%= item.bag._id %>" method="POST">
+          <button class="btn-remove">✕ Remove</button>
+        </form>
+      </div>
+      <% }) %>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Items (<%= cartItems.length %>)</span>
+        <span>₹<%= total.toLocaleString('en-IN') %></span>
+      </div>
+      <div class="summary-row">
+        <span>Shipping</span>
+        <span class="free">FREE</span>
+      </div>
+      <div class="summary-row total">
+        <strong>Total</strong>
+        <strong>₹<%= total.toLocaleString('en-IN') %></strong>
+      </div>
+      <form action="/cart/checkout" method="POST">
+        <button class="btn-primary full-width">Place Order 🎉</button>
+      </form>
+      <a href="/bag" class="btn-outline full-width" style="margin-top:8px">Continue Shopping</a>
+    </div>
+  </div>
+  <% } %>
+</div>
+
+<%- include('../partials/footer') %>

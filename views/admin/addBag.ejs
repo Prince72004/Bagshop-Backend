@@ -1,0 +1,63 @@
+<%- include('./adminHeader') %>
+
+<div class="admin-page-header">
+  <h1>➕ Add New Bag</h1>
+  <a href="/admin/bags" class="btn-outline">← Back to Bags</a>
+</div>
+
+<div class="admin-form-card">
+  <form action="/admin/bags/add" method="POST" class="auth-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Bag Name *</label>
+        <input type="text" name="name" placeholder="e.g. Leather Tote" required/>
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select name="category" required>
+          <option value="">Select Category</option>
+          <option value="Handbag">Handbag</option>
+          <option value="Backpack">Backpack</option>
+          <option value="Wallet">Wallet</option>
+          <option value="Clutch">Clutch</option>
+          <option value="Tote">Tote</option>
+          <option value="Sling">Sling</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Brand</label>
+        <input type="text" name="brand" placeholder="e.g. Hidesign"/>
+      </div>
+      <div class="form-group">
+        <label>Price (₹) *</label>
+        <input type="number" name="price" placeholder="e.g. 1499" required min="0"/>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Stock Quantity *</label>
+        <input type="number" name="stock" placeholder="e.g. 50" required min="0"/>
+      </div>
+      <div class="form-group">
+        <label>Image Filename</label>
+        <input type="text" name="image" placeholder="bag1.jpg (place in public/images/)"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Description *</label>
+      <textarea name="description" rows="4" placeholder="Describe the bag — material, features, size, etc." required></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Add Bag</button>
+      <a href="/admin/bags" class="btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<%- include('./adminFooter') %>

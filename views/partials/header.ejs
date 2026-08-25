@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %> | BagShop</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<nav class="navbar">
+  <a href="/" class="brand">👜 BagShop</a>
+  <div class="nav-links">
+    <a href="/bag">Shop</a>
+    <% if (currentUser) { %>
+      <a href="/cart">🛒 Cart</a>
+      <a href="/profile">Profile</a>
+      <a href="/orders">Orders</a>
+      <a href="/logout" class="btn-logout">Logout</a>
+    <% } else { %>
+      <a href="/login">Login</a>
+      <a href="/signup" class="btn-signup">Sign Up</a>
+    <% } %>
+  </div>
+</nav>
+
+<div class="flash-container">
+  <% if (success_msg.length > 0) { %>
+    <div class="alert alert-success"><%= success_msg %></div>
+  <% } %>
+  <% if (error_msg.length > 0) { %>
+    <div class="alert alert-error"><%= error_msg %></div>
+  <% } %>
+</div>
+<!-- Yeh add karo header.ejs ke end mein, </div> ke baad -->
+<script>
+  setTimeout(() => {
+    document.querySelectorAll('.alert').forEach(el => {
+      el.style.transition = 'opacity 0.5s';
+      el.style.opacity = '0';
+      setTimeout(() => el.remove(), 500);
+    });
+  }, 3000); // 3 second baad hide ho jayega
+</script>

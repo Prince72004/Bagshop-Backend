@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Welcome Back 👋</h2>
+    <p class="auth-sub">Login to your BagShop account</p>
+
+    <form action="/login" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="rahul@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Your password" required/>
+      </div>
+      <button type="submit" class="btn-primary full-width">Login</button>
+    </form>
+
+    <p class="auth-link">Don't have an account? <a href="/signup">Sign Up</a></p>
+    <p class="auth-link"><a href="/admin/login">Admin? Login here</a></p>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

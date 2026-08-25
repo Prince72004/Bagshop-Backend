@@ -1,0 +1,76 @@
+<%- include('./adminHeader') %>
+
+<div class="admin-page-header">
+  <h1>📊 Dashboard</h1>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card blue">
+    <div class="stat-icon">👥</div>
+    <div class="stat-info">
+      <h3><%= totalUsers %></h3>
+      <p>Total Users</p>
+    </div>
+  </div>
+  <div class="stat-card green">
+    <div class="stat-icon">👜</div>
+    <div class="stat-info">
+      <h3><%= totalBags %></h3>
+      <p>Total Bags</p>
+    </div>
+  </div>
+  <div class="stat-card orange">
+    <div class="stat-icon">📦</div>
+    <div class="stat-info">
+      <h3><%= totalOrders %></h3>
+      <p>Total Orders</p>
+    </div>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+  <div class="dash-section">
+    <h2>Recent Users</h2>
+    <% if (recentUsers.length === 0) { %>
+      <p class="empty-msg">No users yet.</p>
+    <% } else { %>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Joined</th></tr></thead>
+      <tbody>
+        <% recentUsers.forEach(u => { %>
+        <tr>
+          <td><%= u.name %></td>
+          <td><%= u.email %></td>
+          <td><%= new Date(u.createdAt).toLocaleDateString('en-IN') %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <a href="/admin/users" class="btn-outline" style="margin-top:10px">View All Users →</a>
+    <% } %>
+  </div>
+
+  <div class="dash-section">
+    <h2>Recent Bags</h2>
+    <% if (recentBags.length === 0) { %>
+      <p class="empty-msg">No bags yet. <a href="/admin/bags/add">Add one</a></p>
+    <% } else { %>
+    <table class="admin-table">
+      <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th></tr></thead>
+      <tbody>
+        <% recentBags.forEach(b => { %>
+        <tr>
+          <td><%= b.name %></td>
+          <td><%= b.category %></td>
+          <td>₹<%= b.price.toLocaleString('en-IN') %></td>
+          <td><%= b.stock %></td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+    <a href="/admin/bags" class="btn-outline" style="margin-top:10px">View All Bags →</a>
+    <% } %>
+  </div>
+</div>
+
+<%- include('./adminFooter') %>

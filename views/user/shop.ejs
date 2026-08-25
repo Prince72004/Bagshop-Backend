@@ -1,0 +1,68 @@
+<%- include('../partials/header') %>
+
+<div class="shop-container">
+  <aside class="sidebar">
+    <h3>Filter Bags</h3>
+    <form action="/bag" method="GET">
+      <div class="form-group">
+        <label>Search</label>
+        <input type="text" name="search" value="<%= search || '' %>" placeholder="Search bags..."/>
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select name="category">
+          <option value="">All Categories</option>
+          <% categories.forEach(cat => { %>
+          <option value="<%= cat %>" <%= category === cat ? 'selected' : '' %>><%= cat %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Sort By</label>
+        <select name="sort">
+          <option value="">Latest</option>
+          <option value="price_asc"  <%= sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+          <option value="price_desc" <%= sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary full-width">Apply Filters</button>
+      <a href="/bag" class="btn-outline full-width" style="margin-top:8px">Clear</a>
+    </form>
+  </aside>
+
+  <main class="shop-main">
+    <h2>All Bags <span class="count">(<%= bags.length %> items)</span></h2>
+    <% if (bags.length === 0) { %>
+      <p class="empty-msg">No bags found. Try different filters.</p>
+    <% } else { %>
+    <div class="bag-grid">
+      <% bags.forEach(bag => { %>
+      <div class="bag-card">
+        <a href="/bag/<%= bag._id %>">
+          <!-- <img src="/images/<%= bag.image %>" alt="<%= bag.name %>" onerror="this.src='/images/default-bag.jpg'"/> -->
+           <img src="/images/<%= bag.image %>" ... onerror="this.src='/images/default-bag.jpg'"/>
+          <div class="bag-info">
+            <span class="badge"><%= bag.category %></span>
+            <h3><%= bag.name %></h3>
+            <% if (bag.brand) { %><p class="brand"><%= bag.brand %></p><% } %>
+            <p class="price">₹<%= bag.price.toLocaleString('en-IN') %></p>
+            <p class="stock <%= bag.stock < 5 ? 'low' : '' %>">
+              <%= bag.stock > 0 ? `In Stock (${bag.stock})` : 'Out of Stock' %>
+            </p>
+          </div>
+        </a>
+        <% if (currentUser && bag.stock > 0) { %>
+        <form action="/cart/add/<%= bag._id %>" method="POST">
+          <button class="btn-cart">Add to Cart 🛒</button>
+        </form>
+        <% } else if (!currentUser) { %>
+        <a href="/login" class="btn-cart">Login to Buy</a>
+        <% } %>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+  </main>
+</div>
+
+<%- include('../partials/footer') %>

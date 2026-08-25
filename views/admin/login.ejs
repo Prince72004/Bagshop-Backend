@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Admin Login</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body>
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>🔑 Admin Login</h2>
+    <p class="auth-sub">BagShop Administration Panel</p>
+
+    <% if (typeof success_msg !== 'undefined' && success_msg.length > 0) { %>
+      <div class="alert alert-success"><%= success_msg %></div>
+    <% } %>
+    <% if (typeof error_msg !== 'undefined' && error_msg.length > 0) { %>
+      <div class="alert alert-error"><%= error_msg %></div>
+    <% } %>
+
+    <form action="/admin/login" method="POST" class="auth-form">
+      <div class="form-group">
+        <label>Admin Email</label>
+        <input type="email" name="email" placeholder="admin@bagshop.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Your password" required/>
+      </div>
+      <button type="submit" class="btn-primary full-width">Login as Admin</button>
+    </form>
+
+    <p class="auth-link"><a href="/login">← User Login</a></p>
+    <p class="auth-link">First time? <a href="/admin/setup">Setup Admin Account</a></p>
+  </div>
+</div>
+</body>
+</html>
